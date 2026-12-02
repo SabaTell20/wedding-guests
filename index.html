@@ -67,13 +67,23 @@ ul.list li{display:flex;align-items:center;gap:10px;padding:11px 2px;border-top:
 .nm{font-weight:500} .meta{font-size:12px;color:var(--muted)}
 .tag{margin-inline-start:auto;font-size:11px;padding:3px 9px;border-radius:99px;white-space:nowrap}
 .tag.Bride{background:var(--bride-soft);color:#8a3f4b} .tag.Groom{background:var(--groom-soft);color:#34503f}
-.sheet.gate{background:var(--bg);align-items:center;z-index:30}
-.gate .panel{border-radius:22px;max-width:420px;text-align:center}
-.gate h2{font-size:34px;margin:6px 0 10px}
-.gate input{text-align:center;font-size:22px;letter-spacing:.3em}
-.who{display:grid;gap:8px;margin-top:6px}
-.who button{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:14px;font:500 17px var(--sans);color:var(--ink);cursor:pointer}
-.gerr{color:#8a3f4b;font-size:14px;min-height:20px;margin-top:10px}
+.sheet.gate{background:radial-gradient(120% 70% at 50% 0%,var(--gold-soft),var(--bg) 60%);align-items:center;z-index:30;overflow:auto;padding:24px 16px}
+.gbox{width:100%;max-width:360px;text-align:center;animation:pop .3s ease-out}
+.rings{width:96px;height:68px;display:block;margin:0 auto 14px}
+.gbox h1{margin:6px 0 4px}
+.gsub{color:var(--muted);font-size:15px;margin:18px 0 14px}
+.gate #pin{text-align:center;font:600 26px var(--sans);letter-spacing:.45em;padding:16px 14px 16px calc(14px + .45em);border-radius:16px;background:var(--card)}
+.gate #pin::placeholder{color:var(--line);letter-spacing:.45em}
+.who{display:grid;gap:10px;text-align:start}
+.who button{display:flex;align-items:center;gap:14px;border:1px solid var(--line);background:var(--card);border-radius:18px;padding:12px 14px;font:500 17px var(--sans);color:var(--ink);cursor:pointer;box-shadow:0 6px 18px -14px rgba(80,60,30,.35);transition:transform .12s,border-color .12s}
+.who button:active{transform:scale(.98);border-color:var(--gold)}
+.who .av{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font:600 19px var(--serif);color:#fff;flex:none}
+.who button:nth-child(3n+1) .av{background:var(--gold)}
+.who button:nth-child(3n+2) .av{background:var(--bride)}
+.who button:nth-child(3n) .av{background:var(--groom)}
+.who .chev{margin-inline-start:auto}
+.gerr{color:#8a3f4b;font-size:14px;min-height:20px;margin-top:12px}
+.glang{margin-top:18px;border:0;background:none;color:var(--muted);font:500 13px var(--sans);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .foot{text-align:center;font-size:13px;color:var(--muted)} .foot a{color:var(--gold)}
 ul.list li[data-i]{cursor:pointer;-webkit-tap-highlight-color:transparent}
 ul.list li[data-i]:active{background:var(--gold-soft)}
@@ -168,19 +178,21 @@ ul.list li[data-i]:active{background:var(--gold-soft)}
   <button class="btn ghost danger" id="eDel" data-t="del">Remove guest</button>
   <button class="btn ghost" id="eCancel" data-t="cancel2">Cancel</button>
 </div></div>
-<div class="sheet gate" id="gate"><div class="panel">
+<div class="sheet gate" id="gate"><div class="gbox">
+  <svg class="rings" viewBox="0 0 120 84" aria-hidden="true"><path d="M60 4l6 8-6 8-6-8z" fill="var(--bride)"/><g fill="none" stroke="var(--gold)" stroke-width="5"><circle cx="45" cy="54" r="24"/><circle cx="75" cy="54" r="24"/></g></svg>
   <div class="kicker" data-t="kicker">Save the date</div>
-  <h2 data-t="welcome">Welcome</h2>
+  <h1 data-t="title">Our <i>Guest</i> List</h1>
   <div id="gPin">
-    <label class="lbl" for="pin" data-t="pinLbl">Family PIN</label>
-    <input type="password" id="pin" inputmode="numeric" autocomplete="current-password" enterkeyhint="go">
+    <p class="gsub" data-t="pinSub">Enter the family PIN to continue</p>
+    <input type="password" id="pin" inputmode="numeric" autocomplete="current-password" enterkeyhint="go" aria-label="Family PIN" placeholder="••••••">
     <button class="btn" id="pinGo" data-t="next">Continue</button>
   </div>
   <div id="gWho" hidden>
-    <label class="lbl" data-t="whoLbl">Who are you?</label>
+    <p class="gsub" data-t="whoLbl">Who are you?</p>
     <div class="who" id="who"></div>
   </div>
-  <p class="gerr" id="gErr"></p>
+  <p class="gerr" id="gErr" role="alert"></p>
+  <button class="glang" id="gLang" type="button">العربية</button>
 </div></div>
 <div class="toast" id="toast"></div>
 
@@ -198,7 +210,7 @@ const T = {
     famNote:f=>`Other guests from the ${f} family:`,added:n=>`${n} guest${n>1?'s':''} added ♡`,nothing:'Nothing to add',
     empty:'No guests yet — the first name is the sweetest.',noMatch:'No matches',of:(a,b)=>`${a} of ${b}`,by:'by',sure:'Tap again to remove',removed:n=>`${n} removed`,
     editTitle:'Edit guest',nameLbl:'Name',famLbl:'Family name',sideLbl:'Side',rsvpLbl:'RSVP',pending:'Pending',coming:'Coming',notComing:'Not coming',
-    welcome:'Welcome',pinLbl:'Family PIN',next:'Continue',whoLbl:'Who are you?',switchUser:'Switch user',
+    pinSub:'Enter the family PIN to continue',next:'Continue',whoLbl:'Who are you?',switchUser:'Switch user',
     save:'Save changes',del:'Remove guest',cancel2:'Cancel',saved:'Saved ♡',rsvpSum:(c,n,p)=>`${c} coming · ${n} not coming · ${p} pending`,err:'Something went wrong — please try again.'},
   ar:{kicker:'احفظوا الموعد',title:'قائمة <i>المدعوّين</i>',total:'مجموع المدعوّين',brideSide:'أهل العروس',groomSide:'أهل العريس',
     addTitle:'إضافة مدعوّين',bride:'العروس',groom:'العريس',familyLbl:'اسم العائلة (اختياري، يُطبَّق على الجميع)',namesLbl:'الأسماء',
@@ -208,7 +220,7 @@ const T = {
     famNote:f=>`مدعوّون آخرون من عائلة ${f}:`,added:n=>`تمت إضافة ${n} ♡`,nothing:'لا يوجد ما يُضاف',
     empty:'لا يوجد مدعوّون بعد.',noMatch:'لا نتائج',of:(a,b)=>`${a} من ${b}`,by:'أضافه',sure:'اضغط مرة أخرى للحذف',removed:n=>`تم حذف ${n}`,
     editTitle:'تعديل المدعو',nameLbl:'الاسم',famLbl:'اسم العائلة',sideLbl:'الجهة',rsvpLbl:'تأكيد الحضور',pending:'بانتظار الرد',coming:'سيحضر',notComing:'لن يحضر',
-    welcome:'أهلاً وسهلاً',pinLbl:'رمز العائلة',next:'متابعة',whoLbl:'من أنت؟',switchUser:'تبديل المستخدم',
+    pinSub:'أدخل رمز العائلة للمتابعة',next:'متابعة',whoLbl:'من أنت؟',switchUser:'تبديل المستخدم',
     save:'حفظ التعديلات',del:'حذف المدعو',cancel2:'إلغاء',saved:'تم الحفظ ♡',rsvpSum:(c,n,p)=>`${c} سيحضر · ${n} لن يحضر · ${p} بانتظار الرد`,err:'حدث خطأ، حاول مرة أخرى.'}
 };
 let lang = (()=>{try{return localStorage.getItem('lang')||'en'}catch(e){return 'en'}})();
@@ -270,7 +282,7 @@ function findIssues(batch){
 function applyLang(){
   document.documentElement.lang = lang; document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
   document.querySelectorAll('[data-t]').forEach(el => el.innerHTML = t(el.dataset.t));
-  $('lang').textContent = lang === 'ar' ? 'English' : 'العربية';
+  $('lang').textContent = $('gLang').textContent = lang === 'ar' ? 'English' : 'العربية';
   $('q').placeholder = t('search');
   document.querySelectorAll('#names input').forEach(i => i.placeholder = t('namePh'));
   updateAdd(); render();
@@ -328,7 +340,7 @@ async function pinGo(){
   try {
     const c = await api('config');
     store.set('pin', auth.pin);
-    $('who').innerHTML = c.users.map(u => `<button data-u="${esc(u)}">${esc(u)}</button>`).join('');
+    $('who').innerHTML = c.users.map(u => `<button data-u="${esc(u)}"><span class="av">${esc(u.charAt(0).toUpperCase())}</span><span>${esc(u)}</span><span class="chev">›</span></button>`).join('');
     $('gPin').hidden = true; $('gWho').hidden = false;
   } catch (e) { $('gErr').textContent = e.message; $('gPin').hidden = false; $('gWho').hidden = true; }
   $('pinGo').disabled = false;
@@ -413,6 +425,7 @@ $('eDel').onclick = () => {
 };
 $('eCancel').onclick = closeEdit;
 $('pinGo').onclick = pinGo;
+$('gLang').onclick = () => $('lang').onclick();
 $('pin').onkeydown = e => { if (e.key === 'Enter') pinGo(); };
 $('who').onclick = e => {
   const b = e.target.closest('button'); if (!b) return;

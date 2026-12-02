@@ -1,5 +1,5 @@
 /* Network-first: always fresh when online, falls back to the cached app shell offline. */
-const C = 'guest-list-v1';
+const C = 'guest-list-v2';
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(C).then(c => c.addAll(['./', 'index.html', 'manifest.webmanifest', 'icon-192.png']))); });
 self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
 self.addEventListener('fetch', e => {
