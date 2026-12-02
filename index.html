@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Our Guest List</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#fbf7f1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Guest List">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fbf7f1; --card:#fffdf9; --ink:#2b2a33; --muted:#857f78; --line:#ece3d6;
+  --gold:#b8935a; --gold-soft:#f3e8d6; --bride:#c9737f; --bride-soft:#f8e6e8;
+  --groom:#5f7d6e; --groom-soft:#e3ece6; --warn:#b5762a; --warn-soft:#fbefdc;
+  --serif:'Cormorant Garamond',Georgia,serif; --sans:'Inter',system-ui,sans-serif;
+  --r:16px;
+}
+[dir=rtl]{ --serif:'Amiri',serif; --sans:'IBM Plex Sans Arabic',system-ui,sans-serif; }
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 var(--sans);-webkit-font-smoothing:antialiased;padding-bottom:40px}
+.wrap{max-width:560px;margin:0 auto;padding:0 16px}
+header{text-align:center;padding:28px 0 18px;position:relative}
+.kicker{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold)}
+[dir=rtl] .kicker{letter-spacing:0;font-size:13px}
+h1{font:500 38px/1.1 var(--serif);margin-top:6px}
+h1 i{color:var(--gold);font-style:italic}
+.flour{width:120px;height:14px;margin:10px auto 0;display:block;color:var(--gold)}
+.lang{position:absolute;top:18px;inset-inline-end:0;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:6px 12px;font:500 13px var(--sans);cursor:pointer}
+.kpis{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:8px;margin-bottom:18px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px 10px;text-align:center}
+.kpi b{display:block;font:600 34px/1 var(--serif);font-variant-numeric:lining-nums}
+.kpi span{font-size:12px;color:var(--muted)}
+.kpi.total{background:var(--ink);color:#fff;border-color:var(--ink)} .kpi.total span{color:#d8cbb6}
+.kpi.bride b{color:var(--bride)} .kpi.groom b{color:var(--groom)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;margin-bottom:18px;box-shadow:0 1px 0 rgba(0,0,0,.02),0 8px 24px -16px rgba(80,60,30,.18)}
+h2{font:600 24px/1.2 var(--serif);margin-bottom:12px}
+label.lbl{display:block;font-size:12px;color:var(--muted);margin:10px 0 4px}
+input[type=text],input[type=search]{width:100%;border:1px solid var(--line);background:#fff;border-radius:12px;padding:12px 14px;font:16px var(--sans);color:var(--ink);outline:none;transition:border-color .15s,box-shadow .15s}
+input:focus{border-color:var(--gold);box-shadow:0 0 0 3px var(--gold-soft)}
+.names{display:flex;flex-direction:column;gap:8px}
+.names input{animation:pop .18s ease-out}
+@keyframes pop{from{opacity:0;transform:translateY(-4px)}}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.seg button,.chips button{border:1px solid var(--line);background:#fff;border-radius:12px;padding:11px;font:500 15px var(--sans);color:var(--ink);cursor:pointer}
+.seg button[aria-pressed=true][data-side=Bride]{background:var(--bride-soft);border-color:var(--bride);color:#8a3f4b}
+.seg button[aria-pressed=true][data-side=Groom]{background:var(--groom-soft);border-color:var(--groom);color:#34503f}
+.btn{display:block;width:100%;border:0;border-radius:14px;padding:14px;font:600 16px var(--sans);cursor:pointer;margin-top:14px;background:var(--ink);color:#fff}
+.btn:disabled{opacity:.45;cursor:default}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn.gold{background:var(--gold)}
+.row{display:flex;gap:8px;align-items:center}
+.chips{display:flex;gap:6px;margin:10px 0}
+.chips button{padding:7px 14px;border-radius:99px;font-size:13px}
+.chips button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.count{margin-inline-start:auto;font-size:12px;color:var(--muted)}
+ul.list{list-style:none;padding:0}
+ul.list li{display:flex;align-items:center;gap:10px;padding:11px 2px;border-top:1px solid var(--line)}
+.dot{width:8px;height:8px;border-radius:50%;flex:none}
+.dot.Bride{background:var(--bride)} .dot.Groom{background:var(--groom)}
+.nm{font-weight:500} .meta{font-size:12px;color:var(--muted)}
+.tag{margin-inline-start:auto;font-size:11px;padding:3px 9px;border-radius:99px;white-space:nowrap}
+.tag.Bride{background:var(--bride-soft);color:#8a3f4b} .tag.Groom{background:var(--groom-soft);color:#34503f}
+.sheet.gate{background:var(--bg);align-items:center;z-index:30}
+.gate .panel{border-radius:22px;max-width:420px;text-align:center}
+.gate h2{font-size:34px;margin:6px 0 10px}
+.gate input{text-align:center;font-size:22px;letter-spacing:.3em}
+.who{display:grid;gap:8px;margin-top:6px}
+.who button{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:14px;font:500 17px var(--sans);color:var(--ink);cursor:pointer}
+.gerr{color:#8a3f4b;font-size:14px;min-height:20px;margin-top:10px}
+.foot{text-align:center;font-size:13px;color:var(--muted)} .foot a{color:var(--gold)}
+ul.list li[data-i]{cursor:pointer;-webkit-tap-highlight-color:transparent}
+ul.list li[data-i]:active{background:var(--gold-soft)}
+.chev{color:var(--line);font-size:22px;line-height:1;flex:none}
+[dir=rtl] .chev{transform:scaleX(-1)}
+.rs{font-weight:600} .rs.yes{color:var(--groom)} .rs.no{color:var(--bride)}
+.rsvpline{text-align:center;font-size:13px;color:var(--muted);margin:-8px 0 16px}
+.seg3{grid-template-columns:1fr 1fr 1fr}
+#eRsvp button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.btn.danger{color:#8a3f4b;border-color:var(--bride-soft)}
+.btn.danger.sure{background:var(--bride);color:#fff;border-color:var(--bride)}
+.empty{text-align:center;color:var(--muted);padding:26px 0;font-style:italic;font-family:var(--serif);font-size:18px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,120px);background:var(--ink);color:#fff;padding:11px 18px;border-radius:99px;font-size:14px;transition:transform .3s;z-index:20;max-width:90vw}
+.toast.on{transform:translate(-50%,0)}
+.sheet{position:fixed;inset:0;background:rgba(43,42,51,.45);display:none;align-items:flex-end;justify-content:center;z-index:10}
+.sheet.on{display:flex}
+.panel{background:var(--bg);width:100%;max-width:560px;max-height:88vh;overflow:auto;border-radius:22px 22px 0 0;padding:20px 16px calc(20px + env(safe-area-inset-bottom))}
+.panel p.sub{color:var(--muted);font-size:14px;margin:-6px 0 14px}
+.flag{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:10px}
+.flag .nm{font-size:17px}
+.flag .m{font-size:13px;color:var(--muted);margin:4px 0 10px}
+.flag .m b{color:var(--warn);font-weight:600}
+.flag.soft{background:var(--warn-soft);border-color:#efd9b5;font-size:14px}
+.flag .seg button{font-size:13px;padding:9px}
+.flag .seg button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.loading{opacity:.5;pointer-events:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap" id="app">
+  <header>
+    <button class="lang" id="lang">العربية</button>
+    <div class="kicker" data-t="kicker">Save the date</div>
+    <h1 data-t="title">Our <i>Guest</i> List</h1>
+    <svg class="flour" viewBox="0 0 120 14" fill="none" stroke="currentColor" stroke-width="1"><path d="M0 7h48M72 7h48"/><path d="M60 2l4 5-4 5-4-5z" fill="currentColor"/></svg>
+  </header>
+
+  <section class="kpis">
+    <div class="kpi total"><b id="kT">–</b><span data-t="total">Total guests</span></div>
+    <div class="kpi bride"><b id="kB">–</b><span data-t="brideSide">Bride's side</span></div>
+    <div class="kpi groom"><b id="kG">–</b><span data-t="groomSide">Groom's side</span></div>
+  </section>
+  <p class="rsvpline" id="rsvpLine"></p>
+
+  <section class="card">
+    <h2 data-t="addTitle">Add guests</h2>
+    <div class="seg" id="side">
+      <button data-side="Bride" aria-pressed="true" data-t="bride">Bride</button>
+      <button data-side="Groom" aria-pressed="false" data-t="groom">Groom</button>
+    </div>
+    <label class="lbl" for="family" data-t="familyLbl">Family name (optional, applies to all)</label>
+    <input type="text" id="family" autocomplete="off">
+    <label class="lbl" data-t="namesLbl">Names</label>
+    <div class="names" id="names"></div>
+    <button class="btn" id="add" disabled>Add guests</button>
+  </section>
+
+  <section class="card">
+    <div class="row"><h2 data-t="listTitle" style="margin:0">Guests</h2><span class="count" id="count"></span></div>
+    <div style="margin-top:12px"><input type="search" id="q" autocomplete="off" placeholder="Search names…"></div>
+    <div class="chips" id="filter">
+      <button data-f="All" aria-pressed="true" data-t="all">All</button>
+      <button data-f="Bride" aria-pressed="false" data-t="bride">Bride</button>
+      <button data-f="Groom" aria-pressed="false" data-t="groom">Groom</button>
+    </div>
+    <ul class="list" id="list"></ul>
+    <button class="btn ghost" id="xlsx" data-t="export">Export to Excel</button>
+  </section>
+  <p class="foot"><span id="meName"></span> · <a href="#" id="logout" data-t="switchUser">Switch user</a></p>
+</div>
+
+<div class="sheet" id="review"><div class="panel">
+  <h2 data-t="reviewTitle">Did you mean?</h2>
+  <p class="sub" data-t="reviewSub">Some names look similar to guests already on the list. Nothing is merged or deleted.</p>
+  <div id="flags"></div>
+  <button class="btn gold" id="confirm" data-t="confirm">Continue</button>
+  <button class="btn ghost" id="cancel" data-t="cancel">Back to editing</button>
+</div></div>
+<div class="sheet" id="edit"><div class="panel">
+  <h2 data-t="editTitle">Edit guest</h2>
+  <label class="lbl" for="eName" data-t="nameLbl">Name</label>
+  <input type="text" id="eName" autocomplete="off">
+  <label class="lbl" for="eFam" data-t="famLbl">Family name</label>
+  <input type="text" id="eFam" autocomplete="off">
+  <label class="lbl" data-t="sideLbl">Side</label>
+  <div class="seg" id="eSide"><button data-side="Bride" data-t="bride">Bride</button><button data-side="Groom" data-t="groom">Groom</button></div>
+  <label class="lbl" data-t="rsvpLbl">RSVP</label>
+  <div class="seg seg3" id="eRsvp"><button data-r="Pending" data-t="pending">Pending</button><button data-r="Coming" data-t="coming">Coming</button><button data-r="Not coming" data-t="notComing">Not coming</button></div>
+  <p class="meta" id="eMeta" style="margin-top:12px"></p>
+  <button class="btn" id="eSave" data-t="save">Save changes</button>
+  <button class="btn ghost danger" id="eDel" data-t="del">Remove guest</button>
+  <button class="btn ghost" id="eCancel" data-t="cancel2">Cancel</button>
+</div></div>
+<div class="sheet gate" id="gate"><div class="panel">
+  <div class="kicker" data-t="kicker">Save the date</div>
+  <h2 data-t="welcome">Welcome</h2>
+  <div id="gPin">
+    <label class="lbl" for="pin" data-t="pinLbl">Family PIN</label>
+    <input type="password" id="pin" inputmode="numeric" autocomplete="current-password" enterkeyhint="go">
+    <button class="btn" id="pinGo" data-t="next">Continue</button>
+  </div>
+  <div id="gWho" hidden>
+    <label class="lbl" data-t="whoLbl">Who are you?</label>
+    <div class="who" id="who"></div>
+  </div>
+  <p class="gerr" id="gErr"></p>
+</div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+window.showErr=function(msg){var b=document.getElementById("err");if(!b){b=document.createElement("div");b.id="err";b.style.cssText="position:fixed;top:0;left:0;right:0;z-index:99;background:#8a3f4b;color:#fff;padding:12px 16px;font:14px system-ui;text-align:center";(document.body||document.documentElement).appendChild(b);}b.textContent=msg;};
+window.addEventListener("error",function(e){showErr("Error: "+(e.message||"script failed")+(e.lineno?" (line "+e.lineno+")":""));});
+</script>
+<script>
+const T = {
+  en:{kicker:'Save the date',title:'Our <i>Guest</i> List',total:'Total guests',brideSide:"Bride's side",groomSide:"Groom's side",
+    addTitle:'Add guests',bride:'Bride',groom:'Groom',familyLbl:'Family name (optional, applies to all)',namesLbl:'Names',
+    namePh:'Guest name',addN:n=>n?`Add ${n} guest${n>1?'s':''}`:'Add guests',listTitle:'Guests',search:'Search names…',all:'All',
+    export:'Export to Excel',reviewTitle:'Did you mean?',reviewSub:'Some names look similar to guests already on the list. Nothing is merged or deleted.',
+    same:'Yes, same person',addAnyway:'No, add anyway',confirm:'Continue',cancel:'Back to editing',similarTo:'Looks like',inBatch:'(in this batch)',
+    famNote:f=>`Other guests from the ${f} family:`,added:n=>`${n} guest${n>1?'s':''} added ♡`,nothing:'Nothing to add',
+    empty:'No guests yet — the first name is the sweetest.',noMatch:'No matches',of:(a,b)=>`${a} of ${b}`,by:'by',sure:'Tap again to remove',removed:n=>`${n} removed`,
+    editTitle:'Edit guest',nameLbl:'Name',famLbl:'Family name',sideLbl:'Side',rsvpLbl:'RSVP',pending:'Pending',coming:'Coming',notComing:'Not coming',
+    welcome:'Welcome',pinLbl:'Family PIN',next:'Continue',whoLbl:'Who are you?',switchUser:'Switch user',
+    save:'Save changes',del:'Remove guest',cancel2:'Cancel',saved:'Saved ♡',rsvpSum:(c,n,p)=>`${c} coming · ${n} not coming · ${p} pending`,err:'Something went wrong — please try again.'},
+  ar:{kicker:'احفظوا الموعد',title:'قائمة <i>المدعوّين</i>',total:'مجموع المدعوّين',brideSide:'أهل العروس',groomSide:'أهل العريس',
+    addTitle:'إضافة مدعوّين',bride:'العروس',groom:'العريس',familyLbl:'اسم العائلة (اختياري، يُطبَّق على الجميع)',namesLbl:'الأسماء',
+    namePh:'اسم المدعو',addN:n=>n?`إضافة ${n}`:'إضافة',listTitle:'المدعوّون',search:'ابحث عن اسم…',all:'الكل',
+    export:'تصدير إلى Excel',reviewTitle:'هل تقصد؟',reviewSub:'بعض الأسماء تشبه أسماء موجودة. لن يُدمج أو يُحذف أي شيء.',
+    same:'نعم، نفس الشخص',addAnyway:'لا، أضِفه',confirm:'متابعة',cancel:'العودة للتعديل',similarTo:'يشبه',inBatch:'(في هذه الدفعة)',
+    famNote:f=>`مدعوّون آخرون من عائلة ${f}:`,added:n=>`تمت إضافة ${n} ♡`,nothing:'لا يوجد ما يُضاف',
+    empty:'لا يوجد مدعوّون بعد.',noMatch:'لا نتائج',of:(a,b)=>`${a} من ${b}`,by:'أضافه',sure:'اضغط مرة أخرى للحذف',removed:n=>`تم حذف ${n}`,
+    editTitle:'تعديل المدعو',nameLbl:'الاسم',famLbl:'اسم العائلة',sideLbl:'الجهة',rsvpLbl:'تأكيد الحضور',pending:'بانتظار الرد',coming:'سيحضر',notComing:'لن يحضر',
+    welcome:'أهلاً وسهلاً',pinLbl:'رمز العائلة',next:'متابعة',whoLbl:'من أنت؟',switchUser:'تبديل المستخدم',
+    save:'حفظ التعديلات',del:'حذف المدعو',cancel2:'إلغاء',saved:'تم الحفظ ♡',rsvpSum:(c,n,p)=>`${c} سيحضر · ${n} لن يحضر · ${p} بانتظار الرد`,err:'حدث خطأ، حاول مرة أخرى.'}
+};
+let lang = (()=>{try{return localStorage.getItem('lang')||'en'}catch(e){return 'en'}})();
+let guests = [], shown = [], side = 'Bride', filter = 'All', pending = null;
+const $ = id => document.getElementById(id);
+const t = k => T[lang][k];
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const sideLbl = s => t(s === 'Groom' ? 'groom' : 'bride');
+
+/* ---------- name matching ---------- */
+const AR = {'ا':'a','ب':'b','ت':'t','ث':'th','ج':'j','ح':'h','خ':'kh','د':'d','ذ':'th','ر':'r','ز':'z','س':'s','ش':'sh','ص':'s','ض':'d','ط':'t','ظ':'z','ع':'a','غ':'gh','ف':'f','ق':'k','ك':'k','ل':'l','م':'m','ن':'n','ه':'h','و':'w','ي':'y','ء':''};
+function arNorm(s){
+  return s.replace(/[ً-ٰٟـ]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/ؤ/g,'و').replace(/ئ/g,'ي');
+}
+function latin(s){
+  s = arNorm(String(s).trim().replace(/ى(?=\s|$)/g,'ا')).toLowerCase();
+  s = s.replace(/ه(?=\s|$)/g,'a');
+  s = s.replace(/[؀-ۿ]/g, c => (c in AR ? AR[c] : ''));
+  s = s.normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z ]/g,'');
+  s = s.replace(/ph/g,'f').replace(/q/g,'k').replace(/ck/g,'k').replace(/c(?=[aou]|$)/g,'k').replace(/ou/g,'u').replace(/ee/g,'i');
+  s = s.replace(/(ai|ei|ay|ey)/g,'ay').replace(/([a-z])\1+/g,'$1').replace(/([aeiou])h(?=\s|$)/g,'$1');
+  return s.replace(/\s+/g,' ').trim();
+}
+const skel = s => s.replace(/[aeiouyw ]/g,'').replace(/([a-z])\1+/g,'$1');
+function lev(a,b){
+  const d = Array.from({length:b.length+1},(_,i)=>i);
+  for (let i=1;i<=a.length;i++){ let p=d[0]; d[0]=i;
+    for (let j=1;j<=b.length;j++){ const q=d[j]; d[j]=Math.min(d[j]+1,d[j-1]+1,p+(a[i-1]===b[j-1]?0:1)); p=q; } }
+  return d[b.length];
+}
+function similar(a,b){
+  if (!a || !b) return false;
+  if (a === b) return true;
+  const sa = skel(a), sb = skel(b);
+  if (sa.length >= 2 && sa === sb) return true;
+  const L = Math.min(a.length,b.length);
+  return lev(a,b) <= (L >= 5 ? 2 : L >= 3 ? 1 : 0);
+}
+const famSame = (a,b) => !a || !b || similar(latin(a),latin(b));
+const full = g => g.name + (g.family ? ' ' + g.family : '');
+
+function findIssues(batch){
+  const out = [];
+  batch.forEach((g,i) => {
+    const k = latin(g.name), matches = [];
+    guests.forEach(e => { if (similar(k,latin(e.name)) && famSame(g.family,e.family)) matches.push(full(e)); });
+    batch.slice(0,i).forEach(e => { if (similar(k,latin(e.name))) matches.push(full(e)+' '+t('inBatch')); });
+    if (matches.length) out.push({i, name:full(g), matches});
+  });
+  let fam = null;
+  if (batch[0].family){
+    const kin = guests.filter(e => e.family && similar(latin(e.family),latin(batch[0].family)) && !out.some(o=>o.matches.includes(full(e))));
+    if (kin.length) fam = {family:batch[0].family, names:kin.map(full)};
+  }
+  return {flags:out, fam};
+}
+
+/* ---------- UI ---------- */
+function applyLang(){
+  document.documentElement.lang = lang; document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+  document.querySelectorAll('[data-t]').forEach(el => el.innerHTML = t(el.dataset.t));
+  $('lang').textContent = lang === 'ar' ? 'English' : 'العربية';
+  $('q').placeholder = t('search');
+  document.querySelectorAll('#names input').forEach(i => i.placeholder = t('namePh'));
+  updateAdd(); render();
+}
+function addBox(){
+  const i = document.createElement('input');
+  i.type = 'text'; i.placeholder = t('namePh'); i.autocomplete = 'off'; i.enterKeyHint = 'next';
+  $('names').appendChild(i); return i;
+}
+function batchNames(){ return [...$('names').querySelectorAll('input')].map(i=>i.value.trim()).filter(Boolean); }
+function updateAdd(){ const n = batchNames().length; $('add').disabled = !n; $('add').textContent = t('addN')(n); }
+function resetForm(){ $('names').innerHTML=''; addBox(); $('family').value=''; updateAdd(); }
+
+function render(){
+  const b = guests.filter(g=>g.side==='Bride').length;
+  $('kT').textContent = guests.length; $('kB').textContent = b; $('kG').textContent = guests.length - b;
+  const q = latin($('q').value);
+  const rows = guests.filter(g => (filter==='All' || g.side===filter) && (!q || latin(full(g)).includes(q) || full(g).toLowerCase().includes($('q').value.trim().toLowerCase())))
+    .sort((a,b2)=>b2.ts-a.ts);
+  $('count').textContent = rows.length === guests.length ? '' : t('of')(rows.length, guests.length);
+  shown = rows;
+  const c = guests.filter(g=>g.rsvp==='Coming').length, nc = guests.filter(g=>g.rsvp==='Not coming').length;
+  $('rsvpLine').textContent = guests.length ? t('rsvpSum')(c, nc, guests.length-c-nc) : '';
+  $('list').innerHTML = rows.length ? rows.map((g,i) => `<li data-i="${i}" tabindex="0"><span class="dot ${g.side}"></span><div><div class="nm">${esc(full(g))}</div><div class="meta">${g.rsvp!=='Pending' ? `<span class="rs ${g.rsvp==='Coming'?'yes':'no'}">${t(g.rsvp==='Coming'?'coming':'notComing')}</span> · ` : ''}${t('by')} ${esc((g.by||'').split('@')[0])}</div></div><span class="tag ${g.side}">${sideLbl(g.side)}</span><span class="chev">›</span></li>`).join('')
+    : `<li class="empty" style="border:0;display:block">${guests.length ? t('noMatch') : t('empty')}</li>`;
+}
+function toast(msg){ const el=$('toast'); el.textContent=msg; el.classList.add('on'); clearTimeout(toast.h); toast.h=setTimeout(()=>el.classList.remove('on'),2600); }
+function busy(on){ $('app').classList.toggle('loading',on); }
+/* ---------- API (Apps Script, PIN-protected) ---------- */
+const API = 'https://script.google.com/macros/s/AKfycbwiTz-_JR3YGBXKz7BExagJUDx6yoFxRKJv7qLFuaHqso6-536RhqyFB_T2eW5cE7NyPg/exec';
+const store = {
+  get: k => { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } },
+  set: (k, v) => { try { v ? localStorage.setItem(k, v) : localStorage.removeItem(k); } catch (e) {} }
+};
+let auth = { pin: store.get('pin'), user: store.get('user') };
+async function api(action, data){
+  const r = await fetch(API, { method:'POST', body: JSON.stringify({ pin:auth.pin, user:auth.user, action, data }) });
+  const j = await r.json();
+  if (!j.ok) {
+    if (/PIN|Pick who/.test(j.error)) { showGate(j.error); }
+    throw new Error(j.error);
+  }
+  return j.result;
+}
+function showGate(msg){
+  $('gate').classList.add('on'); $('gErr').textContent = msg || '';
+  const needPin = !auth.pin || /PIN/.test(msg || '');
+  if (needPin) { auth.pin = ''; store.set('pin',''); }
+  $('gPin').hidden = !needPin; $('gWho').hidden = needPin;
+  if (!needPin && !$('who').children.length) { $('pin').value = auth.pin; pinGo(); }
+}
+async function pinGo(){
+  auth.pin = $('pin').value.trim(); if (!auth.pin) return;
+  $('gErr').textContent = ''; $('pinGo').disabled = true;
+  try {
+    const c = await api('config');
+    store.set('pin', auth.pin);
+    $('who').innerHTML = c.users.map(u => `<button data-u="${esc(u)}">${esc(u)}</button>`).join('');
+    $('gPin').hidden = true; $('gWho').hidden = false;
+  } catch (e) { $('gErr').textContent = e.message; $('gPin').hidden = false; $('gWho').hidden = true; }
+  $('pinGo').disabled = false;
+}
+async function load(){
+  if (!auth.pin || !auth.user) return showGate();
+  $('meName').textContent = auth.user;
+  try {
+    const d = await api('getData'); guests = d.guests; render();
+    const b = document.getElementById('err'); if (b) b.remove();
+  } catch (e) { if (!$('gate').classList.contains('on')) showErr('Could not load guests: ' + e.message); }
+}
+
+function startAdd(){
+  const family = $('family').value.trim();
+  const batch = batchNames().map(name=>({name,family}));
+  if (!batch.length) return toast(t('nothing'));
+  const {flags,fam} = findIssues(batch);
+  if (!flags.length && !fam) return save(batch);
+  pending = {batch, choice:{}};
+  $('flags').innerHTML = flags.map(f => `<div class="flag" data-i="${f.i}"><div class="nm">${esc(f.name)}</div>
+      <div class="m">${t('similarTo')}: <b>${f.matches.map(esc).join('</b>, <b>')}</b></div>
+      <div class="seg"><button data-c="skip" aria-pressed="false">${t('same')}</button><button data-c="add" aria-pressed="true">${t('addAnyway')}</button></div></div>`).join('')
+    + (fam ? `<div class="flag soft">${esc(t('famNote')(fam.family))} ${fam.names.map(esc).join(', ')}</div>` : '');
+  $('review').classList.add('on');
+}
+function save(batch){
+  if (!batch.length){ $('review').classList.remove('on'); return toast(t('nothing')); }
+  busy(true);
+  api('addGuests', {family:batch[0].family, side, names:batch.map(g=>g.name)})
+    .then(d => { busy(false); guests=d.guests; $('review').classList.remove('on'); resetForm(); render(); toast(t('added')(batch.length)); })
+    .catch(e => { busy(false); toast(e.message || t('err')); });
+}
+async function exportXlsx(){
+  if (!window.XLSX) await new Promise((ok,no)=>{ const s=document.createElement('script'); s.src='https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js'; s.onload=ok; s.onerror=no; document.head.appendChild(s); });
+  const rows = guests.map(g=>({Name:g.name,'Family name':g.family,Side:g.side,RSVP:g.rsvp,'Added by':g.by,Added:g.ts?new Date(g.ts):''}));
+  const ws = XLSX.utils.json_to_sheet(rows); ws['!cols']=[{wch:22},{wch:18},{wch:8},{wch:11},{wch:28},{wch:20}];
+  const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, ws, 'Guests');
+  XLSX.writeFile(wb, 'wedding-guests.xlsx');
+}
+
+/* ---------- events ---------- */
+$('names').addEventListener('input', e => {
+  const boxes = $('names').querySelectorAll('input');
+  if (e.target === boxes[boxes.length-1] && e.target.value.trim()) addBox();
+  updateAdd();
+});
+$('names').addEventListener('keydown', e => { if (e.key==='Enter'){ e.preventDefault(); const n=e.target.nextElementSibling; n ? n.focus() : null; } });
+$('side').onclick = e => { const b=e.target.closest('button'); if(!b) return; side=b.dataset.side; $('side').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b)); };
+$('filter').onclick = e => { const b=e.target.closest('button'); if(!b) return; filter=b.dataset.f; $('filter').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b)); render(); };
+$('q').oninput = render;
+/* ---------- edit / RSVP / remove ---------- */
+let editing = null;
+const press = (box, attr, val) => box.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x.dataset[attr] === val));
+function openEdit(g){
+  editing = {id:g.id, side:g.side, rsvp:g.rsvp, name:full(g)};
+  $('eName').value = g.name; $('eFam').value = g.family;
+  press($('eSide'),'side',g.side); press($('eRsvp'),'r',g.rsvp);
+  $('eMeta').textContent = t('by') + ' ' + (g.by||'?') + (g.ts ? ' · ' + new Date(g.ts).toLocaleDateString() : '');
+  $('eDel').classList.remove('sure'); $('eDel').textContent = t('del');
+  $('edit').classList.add('on');
+}
+function closeEdit(){ $('edit').classList.remove('on'); editing = null; }
+function serverCall(fn, arg, msg){
+  busy(true);
+  api(fn, arg)
+    .then(d => { busy(false); guests = d.guests; closeEdit(); render(); toast(msg); })
+    .catch(e => { busy(false); toast(e.message || t('err')); load(); });
+}
+$('list').onclick = e => { const li = e.target.closest('li[data-i]'); if (li) openEdit(shown[li.dataset.i]); };
+$('list').onkeydown = e => { if (e.key === 'Enter') $('list').onclick(e); };
+$('eSide').onclick = e => { const b=e.target.closest('button'); if(!b) return; editing.side=b.dataset.side; press($('eSide'),'side',editing.side); };
+$('eRsvp').onclick = e => { const b=e.target.closest('button'); if(!b) return; editing.rsvp=b.dataset.r; press($('eRsvp'),'r',editing.rsvp); };
+$('eSave').onclick = () => {
+  const name = $('eName').value.trim(); if (!name) return $('eName').focus();
+  serverCall('updateGuest', {id:editing.id, name, family:$('eFam').value.trim(), side:editing.side, rsvp:editing.rsvp}, t('saved'));
+};
+$('eDel').onclick = () => {
+  const b = $('eDel');
+  if (!b.classList.contains('sure')) { b.classList.add('sure'); b.textContent = t('sure'); return; }
+  serverCall('removeGuest', {id: editing.id}, t('removed')(editing.name));
+};
+$('eCancel').onclick = closeEdit;
+$('pinGo').onclick = pinGo;
+$('pin').onkeydown = e => { if (e.key === 'Enter') pinGo(); };
+$('who').onclick = e => {
+  const b = e.target.closest('button'); if (!b) return;
+  auth.user = b.dataset.u; store.set('user', auth.user);
+  $('gate').classList.remove('on'); load();
+};
+$('logout').onclick = e => { e.preventDefault(); auth.user = ''; store.set('user',''); showGate(); };
+if ('serviceWorker' in navigator && location.protocol === 'https:' && !/googleusercontent|google\.com/.test(location.host)) navigator.serviceWorker.register('sw.js').catch(() => {});
+$('edit').onclick = e => { if (e.target.id==='edit') closeEdit(); };
+$('add').onclick = startAdd;
+$('flags').onclick = e => { const b=e.target.closest('button'); if(!b) return; const f=b.closest('.flag'); pending.choice[f.dataset.i]=b.dataset.c; f.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b)); };
+$('confirm').onclick = () => save(pending.batch.filter((g,i)=>pending.choice[i]!=='skip'));
+$('cancel').onclick = () => $('review').classList.remove('on');
+$('review').onclick = e => { if (e.target.id==='review') $('review').classList.remove('on'); };
+$('xlsx').onclick = () => exportXlsx().catch(()=>toast(t('err')));
+$('lang').onclick = () => { lang = lang==='en'?'ar':'en'; try{localStorage.setItem('lang',lang)}catch(e){} applyLang(); };
+document.addEventListener('visibilitychange', () => { if (!document.hidden) load(); });
+
+try { addBox(); applyLang(); } catch (e) { showErr('Display error: ' + e.message); }
+load();
+</script>
+</body>
+</html>
